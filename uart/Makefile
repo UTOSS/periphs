@@ -4,6 +4,9 @@ VERILOG_SOURCES = \
 	$(CURDIR)/rtl/uart_rx.sv \
 	$(CURDIR)/rtl/uart_tx.sv \
 	$(CURDIR)/rtl/uart.sv
+
+SVLINT_SOURCES  = $(wildcard $(CURDIR)/rtl/*.sv)
+
 TOPLEVEL        = uart
 MODULE          = test_uart_pyuvm
 
@@ -27,6 +30,6 @@ post_waves: sim
 # Linting
 # ===========================
 svlint:
-	bash -o pipefail -c 'svlint $(if $(CI),--github-actions) $(VERILOG_SOURCES) $(if $(CI),| sed "s/::error/::warning/g")'
+	bash -o pipefail -c 'svlint $(if $(CI),--github-actions) $(SVLINT_SOURCES) $(if $(CI),| sed "s/::error/::warning/g")'
 
-.PHONY: svlint
+.PHONY: svlint post_waves
