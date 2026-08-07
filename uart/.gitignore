@@ -2,3 +2,6 @@ dv/__pycache__
 sim_build
 sw/__pycache__
 results.xml
+
+*.vcd
+*.fst
