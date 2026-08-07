@@ -57,3 +57,17 @@ jobs:
       dockerfile: .devcontainer/Dockerfile
       tag-prefix: ""
     secrets: inherit
+
+  svlint:
+    needs: select_ci_image
+    if: always() # dont skip if build_ci_image is skipped
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.select_ci_image.outputs.image-tag }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: lint uart
+        run: cd uart && make svlint
