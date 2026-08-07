@@ -7,14 +7,14 @@
 //HALT: A5 13 CHK   (CHK=0x12)
 //R_ACK:90 R_RD:91
 module uart_bus_master (
-    input  wire  clk
+    input  wire clk
     , input  wire rst
     , input  wire [7:0]  rx_data
     , input  wire rx_valid
     , output wire rx_ready
     , output logic [7:0] tx_data
     , output logic tx_valid
-    , input  wire  tx_ready
+    , input  wire tx_ready
     , output logic [31:0] bus_addr
     , output logic [31:0] bus_write_data
     , output logic [3:0]  bus_write_enable
@@ -157,7 +157,9 @@ module uart_bus_master (
             end else begin
                 case (state)
                     STATE_WAIT_SOF: begin
-                        if (rx_valid & rx_ready && rx_data == SOF) state <= STATE_CMD;
+                        if (rx_valid & rx_ready && rx_data == SOF) begin
+                            state <= STATE_CMD;
+                        end
                     end
 
                     STATE_CMD: if (rx_valid & rx_ready) begin
@@ -166,9 +168,13 @@ module uart_bus_master (
                         addr     <= 32'd0;
                         wdata    <= 32'd0;
 
-                        if (rx_data == CMD_RUN || rx_data == CMD_HALT) state <= STATE_CHK;
-                            else if (rx_data == CMD_RDREG) state <= STATE_REG;
-                        else state <= STATE_A0;
+                        if (rx_data == CMD_RUN || rx_data == CMD_HALT) begin
+                            state <= STATE_CHK;
+                        end else if (rx_data == CMD_RDREG) begin
+                            state <= STATE_REG;
+                        end else begin
+                            state <= STATE_A0;
+                        end
                     end
 
                     STATE_A0: if (rx_valid & rx_ready) begin

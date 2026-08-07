@@ -1,21 +1,19 @@
 `timescale 1ns / 1ps
 
-module uart_rx #
-(
-    parameter DATA_WIDTH = 8
-    , parameter DIV = 434 // 50e6/115200 ≈ 434
-)
-(
-    input  wire    clk
-    , input  wire    rst
-    , output logic [DATA_WIDTH - 1:0]  o_data
-    , output logic o_valid
-    , input  wire i_ready
-    , input  wire i_rxd
-    , output logic                  o_busy
-    , output logic                  o_overrun_error
-    , output logic                  o_frame_error
-);
+module uart_rx
+  #(parameter DATA_WIDTH = 8
+  , parameter DIV        = 434 // 50e6/115200 ≈ 434
+  )
+  ( input  wire                     clk
+  , input  wire                     rst
+  , output logic [DATA_WIDTH - 1:0] o_data
+  , output logic                    o_valid
+  , input  wire                     i_ready
+  , input  wire                     i_rxd
+  , output logic                    o_busy
+  , output logic                    o_overrun_error
+  , output logic                    o_frame_error
+  );
 
     reg rxd_q0;
     reg rxd_q1;
@@ -121,7 +119,8 @@ module uart_rx #
                         // stop bit should be 1
                         if (rxd_q1 == 1'b1) begin
                             o_data  <= data_reg;
-                            o_overrun_error <= o_valid; // previous data is still there
+                            // previous data is still there
+                            o_overrun_error <= o_valid;
                             o_valid <= 1'b1;
                         end else begin
                             o_frame_error <= 1'b1;
